@@ -13,6 +13,7 @@ export interface Partner {
   logo: StaticImageData;
   url: string;
   alt: string;
+  hidden?: boolean;
 }
 
 export const partners: Partner[] = [
@@ -27,6 +28,7 @@ export const partners: Partner[] = [
     logo: codedayLogo,
     url: "https://www.codeday.org",
     alt: "CodeDay logo – red heart icon with the word CodeDay",
+    hidden: true,
   },
   {
     name: "Major League Hacking",
@@ -63,6 +65,7 @@ export const partners: Partner[] = [
     logo: projectVetaLogo,
     url: "https://projectveta.org",
     alt: "Project Veta logo – bold dark green wordmark",
+    hidden: true,
   },
 ];
 

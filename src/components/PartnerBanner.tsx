@@ -15,9 +15,10 @@ import partners from "@/data/partners";
  * - prefers-reduced-motion renders static wrapping row with no animation
  */
 export function PartnerBanner() {
-  // 8 logos repeated 3 times = 24 logos per block (fills > 2x viewport width across all screens)
-  const REPEATS = 3;
-  const logoSet = Array.from({ length: REPEATS }, () => partners).flat();
+  const visiblePartners = partners.filter((partner) => !partner.hidden);
+  // Visible logos repeated 4 times = 24 logos per block (fills > 2x viewport width across all screens)
+  const REPEATS = 4;
+  const logoSet = Array.from({ length: REPEATS }, () => visiblePartners).flat();
 
   return (
     <section
@@ -37,7 +38,7 @@ export function PartnerBanner() {
           {/* Block 1: Real set (first set focusable) + repeated fillers for width */}
           <div className="flex items-center gap-16 pr-16 shrink-0" role="list">
             {logoSet.map((partner, i) => {
-              const isFirstSet = i < partners.length;
+              const isFirstSet = i < visiblePartners.length;
               return (
                 <a
                   key={`primary-${i}`}
@@ -88,7 +89,7 @@ export function PartnerBanner() {
       {/* Static row under prefers-reduced-motion */}
       <div className="partner-static-row hidden max-w-7xl mx-auto px-6">
         <div className="flex flex-wrap items-center justify-center gap-x-16 gap-y-6">
-          {partners.map((partner) => (
+          {visiblePartners.map((partner) => (
             <a
               key={`static-${partner.name}`}
               href={partner.url}
